@@ -131,10 +131,9 @@
     .hero-bg {
       position: absolute;
       inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
+      background-image: url('https://drive.google.com/thumbnail?id=1VbiE8XRjN1RtdtOUl5oy9UXvfGTRtI9p&sz=w2000');
+      background-size: cover;
+      background-position: center;
       transform: scale(1.02);
     }
 
@@ -154,14 +153,6 @@
       z-index: 2;
       max-width: 780px;
       padding: 5rem 1.5rem 3rem;
-    }
-
-    .hero-kicker {
-      font-size: 0.8rem;
-      letter-spacing: 0.28em;
-      text-transform: uppercase;
-      margin-bottom: 1rem;
-      opacity: 0.92;
     }
 
     .hero-title {
@@ -505,12 +496,6 @@
       margin-bottom: 1.2rem;
     }
 
-    .form-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1rem;
-    }
-
     label {
       display: block;
       font-size: 0.76rem;
@@ -674,21 +659,32 @@
     }
 
     @media (max-width: 768px) {
+      .nav {
+        padding: 1rem 1.25rem;
+      }
       .nav-links {
         display: none;
       }
-      .form-row {
-        grid-template-columns: 1fr;
-      }
       .countdown {
-        grid-template-columns: repeat(2, 1fr);
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        width: 100%;
+        max-width: 360px;
+        gap: 0.35rem;
+        padding: 0.75rem 0.65rem;
+      }
+      .countdown-item strong {
+        font-size: 1.45rem;
+      }
+      .countdown-item span {
+        font-size: 0.6rem;
+        letter-spacing: 0.1em;
       }
     }
   </style>
 </head>
 <body>
 
-  <!-- Barra de navegación superior -->
   <nav class="nav" id="navbar">
     <a href="#inicio" class="nav-brand">A &amp; J</a>
     <ul class="nav-links">
@@ -699,14 +695,8 @@
     <a href="#rsvp" class="nav-rsvp-btn">RSVP</a>
   </nav>
 
-  <!-- Hero a pantalla completa con cuenta regresiva -->
   <header class="hero" id="inicio">
-    <img
-      src="https://drive.google.com/thumbnail?id=1VbiE8XRjN1RtdtOUl5oy9UXvfGTRtI9p&sz=w2000"
-      onerror="if(this.dataset.f!=='1'){this.dataset.f='1';this.src='https://lh3.googleusercontent.com/d/1VbiE8XRjN1RtdtOUl5oy9UXvfGTRtI9p=w2000';}else{this.onerror=null;this.src='https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=2070&q=85';}"
-      alt="Abi y Joaco"
-      class="hero-bg"
-    />
+    <div class="hero-bg" id="hero-bg"></div>
     <div class="hero-overlay"></div>
     <div class="hero-content">
       <h1 class="hero-title">Abi <span class="amp">&amp;</span> Joaco</h1>
@@ -731,13 +721,11 @@
     </div>
   </header>
 
-  <!-- Ceremonia & Fiesta -->
   <section id="evento">
     <div class="container">
       <div class="section-header">
         <span class="section-kicker">Coordenadas</span>
         <h2 class="section-title">Ceremonia &amp; Fiesta</h2>
-        <p class="section-desc">Nos encantaría compartir este día rodeados de naturaleza, buena música y afecto.</p>
       </div>
 
       <div class="event-grid">
@@ -772,7 +760,6 @@
     </div>
   </section>
 
-  <!-- Dress Code: solo título y botón de referencias -->
   <section id="dresscode" class="dresscode-section">
     <div class="container">
       <div class="dresscode-box">
@@ -786,7 +773,6 @@
     </div>
   </section>
 
-  <!-- Mesa de Regalos -->
   <section id="regalos">
     <div class="container">
       <div class="section-header">
@@ -802,14 +788,13 @@
           <button type="button" id="btn-usd" class="currency-btn active" onclick="setCurrency('USD')">USD</button>
           <button type="button" id="btn-ars" class="currency-btn" onclick="setCurrency('ARS')">ARS</button>
         </div>
-        <span id="rate-label" class="rate-note">Cotización dólar oficial del día: cargando...</span>
+        <span id="rate-label" class="rate-note">Dólar oficial venta del día: cargando...</span>
       </div>
 
       <div id="gifts-grid" class="gifts-grid"></div>
     </div>
   </section>
 
-  <!-- Confirmación RSVP -->
   <section id="rsvp" class="rsvp-section">
     <div class="container">
       <div class="section-header">
@@ -820,12 +805,12 @@
 
       <form id="rsvp-form" class="rsvp-card">
         <div class="form-group">
-          <label for="rsvp-name">Nombre y Apellido *</label>
+          <label for="rsvp-name">1. Nombre y Apellido *</label>
           <input type="text" id="rsvp-name" required placeholder="Tu nombre y apellido" />
         </div>
 
         <div class="form-group">
-          <label for="rsvp-diet">Restricciones alimentarias</label>
+          <label for="rsvp-diet">2. Restricciones alimentarias</label>
           <input type="text" id="rsvp-diet" placeholder="Vegetariano, vegano, celíaco, alergias..." />
         </div>
 
@@ -835,19 +820,18 @@
     </div>
   </section>
 
-  <!-- Footer -->
   <footer>
     <div class="brand-foot">Abi &amp; Joaco</div>
     <div>13 · 03 · 2027 · La Aguada Polo</div>
     <button type="button" class="admin-trigger" onclick="openAdminModal()">Admin</button>
   </footer>
 
-  <!-- Modal de Reserva de Regalo y Datos Bancarios -->
+  <!-- Gift Modal -->
   <div id="gift-modal" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="modal-box">
       <button type="button" class="modal-close" onclick="closeGiftModal()">&times;</button>
       <span class="section-kicker" style="text-align:left; margin-bottom:0.2rem;">Regalo Seleccionado</span>
-      <h3 id="modal-gift-title" class="font-serif" style="font-size:2rem; margin-bottom:0.2rem;">Regalo</h3>
+      <h3 id="modal-gift-title" class="font-serif" style="font-size:2rem; margin-bottom:0.2rem;">Aporte Libre</h3>
       <p id="modal-gift-price" style="font-size:0.92rem; font-weight:600; color:var(--accent-dark);"></p>
 
       <div class="bank-box">
@@ -894,17 +878,17 @@
     </div>
   </div>
 
-  <!-- Modal Panel Admin (#admin) -->
+  <!-- Admin Modal -->
   <div id="admin-modal" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="modal-box wide">
       <button type="button" class="modal-close" onclick="closeAdminModal()">&times;</button>
       <h3 class="font-serif" style="font-size:2.1rem; margin-bottom:0.2rem;">Panel de Administración</h3>
-      <p style="font-size:0.84rem; color:var(--ink-soft);">RSVPs, regalos reservados y cotización de referencia.</p>
+      <p style="font-size:0.84rem; color:var(--ink-soft);">RSVPs, regalos reservados y cotización de respaldo.</p>
 
       <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1rem; background:var(--white); border:1px solid var(--border); border-radius:14px; padding:1rem; margin-top:1.1rem;">
         <div>
-          <strong style="font-size:0.82rem; text-transform:uppercase; letter-spacing:0.1em;">Cotización Dólar Oficial (USD → ARS)</strong>
-          <div id="admin-rate-source" style="font-size:0.78rem; color:var(--ink-soft);">Obtenida automáticamente al cargar la página (con respaldo manual).</div>
+          <strong style="font-size:0.82rem; text-transform:uppercase; letter-spacing:0.1em;">Cotización de respaldo USD → ARS</strong>
+          <div style="font-size:0.78rem; color:var(--ink-soft);">Se usa si la API del dólar oficial del día no responde.</div>
         </div>
         <div style="display:flex; gap:0.5rem; align-items:center;">
           <input type="number" id="admin-rate-input" value="1200" style="width:110px; padding:0.55rem 0.75rem;" />
@@ -921,21 +905,6 @@
           <h4 style="font-size:1.6rem; margin-bottom:0.65rem;">Regalos Reservados (<span id="admin-gift-count">0</span>)</h4>
           <div id="admin-gift-list"></div>
         </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Modal de Aviso (reemplaza alert/prompt nativos) -->
-  <div id="notice-modal" class="modal-backdrop" role="dialog" aria-modal="true">
-    <div class="modal-box" style="max-width:400px; text-align:center;">
-      <h3 id="notice-title" class="font-serif" style="font-size:1.85rem; margin-bottom:0.4rem;">Aviso</h3>
-      <p id="notice-text" style="font-size:0.9rem; color:var(--ink-soft); margin-bottom:1.25rem;"></p>
-      <div id="admin-pass-wrap" style="display:none; margin-bottom:1rem;">
-        <input type="password" id="admin-pass-input" placeholder="Ingresá la contraseña" />
-      </div>
-      <div style="display:flex; gap:0.6rem; justify-content:center;">
-        <button type="button" id="notice-cancel-btn" class="btn btn-outline" style="display:none;" onclick="closeNoticeModal()">Cancelar</button>
-        <button type="button" id="notice-ok-btn" class="btn btn-dark" onclick="closeNoticeModal()">Aceptar</button>
       </div>
     </div>
   </div>
@@ -966,6 +935,24 @@
     const app = initializeApp(firebaseConfig);
     try { getAnalytics(app); } catch (_) {}
     const db = getFirestore(app);
+
+    const HERO_DRIVE_ID = "1VbiE8XRjN1RtdtOUl5oy9UXvfGTRtI9p";
+    const HERO_FALLBACK = "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=2070&q=85";
+
+    (function loadHeroImage() {
+      const heroEl = document.getElementById("hero-bg");
+      const primary = `https://drive.google.com/thumbnail?id=${HERO_DRIVE_ID}&sz=w2000`;
+      const secondary = `https://lh3.googleusercontent.com/d/${HERO_DRIVE_ID}=w2000`;
+      const probe1 = new Image();
+      probe1.onload = () => { heroEl.style.backgroundImage = `url('${primary}')`; };
+      probe1.onerror = () => {
+        const probe2 = new Image();
+        probe2.onload = () => { heroEl.style.backgroundImage = `url('${secondary}')`; };
+        probe2.onerror = () => { heroEl.style.backgroundImage = `url('${HERO_FALLBACK}')`; };
+        probe2.src = secondary;
+      };
+      probe1.src = primary;
+    })();
 
     const GIFTS = [
       {
@@ -1049,29 +1036,13 @@
 
     let currency = "USD";
     let exchangeRate = 1200;
-    let liveRateLoaded = false;
+    let rateSourceLabel = "Cotización de respaldo";
     let reservedMap = new Map();
     let activeGift = null;
 
-    function applyExchangeRate(rate, sourceText) {
-      if (!rate || Number.isNaN(Number(rate)) || Number(rate) <= 0) return;
-      exchangeRate = Number(rate);
-      const formattedRate = exchangeRate.toLocaleString("es-AR", {
-        minimumFractionDigits: exchangeRate % 1 === 0 ? 0 : 2,
-        maximumFractionDigits: 2
-      });
-      document.getElementById("rate-label").textContent = `Cotización dólar oficial del día: $1 USD = $${formattedRate} ARS`;
-      document.getElementById("admin-rate-input").value = exchangeRate;
-      const sourceEl = document.getElementById("admin-rate-source");
-      if (sourceEl && sourceText) {
-        sourceEl.textContent = sourceText;
-      }
-      renderGifts();
-      if (activeGift && document.getElementById("gift-modal").classList.contains("open")) {
-        const arsTotal = Math.round(activeGift.priceUsd * exchangeRate);
-        document.getElementById("modal-gift-price").textContent =
-          `${fmtPrice(activeGift.priceUsd)} · USD $${activeGift.priceUsd.toLocaleString("es-AR")} / ARS $${arsTotal.toLocaleString("es-AR")}`;
-      }
+    function updateRateLabel() {
+      document.getElementById("rate-label").textContent =
+        `${rateSourceLabel}: $1 USD = $${exchangeRate.toLocaleString("es-AR", { minimumFractionDigits: exchangeRate % 1 !== 0 ? 2 : 0, maximumFractionDigits: 2 })} ARS`;
     }
 
     async function fetchLiveOfficialDollar() {
@@ -1079,36 +1050,34 @@
         const res = await fetch("https://dolarapi.com/v1/dolares/oficial", { cache: "no-store" });
         if (res.ok) {
           const data = await res.json();
-          const venta = Number(data && data.venta);
+          const venta = Number(data?.venta);
           if (venta > 0) {
-            liveRateLoaded = true;
-            applyExchangeRate(venta, "Cotización oficial en vivo (DolarApi · venta del día).");
+            exchangeRate = venta;
+            rateSourceLabel = "Dólar Oficial hoy";
+            updateRateLabel();
+            renderGifts();
             return;
           }
         }
       } catch (_) {}
 
       try {
-        const resBackup = await fetch("https://api.bluelytics.com.ar/v2/latest", { cache: "no-store" });
-        if (resBackup.ok) {
-          const dataBackup = await resBackup.json();
-          const sell = Number(dataBackup && dataBackup.oficial && dataBackup.oficial.value_sell);
-          if (sell > 0) {
-            liveRateLoaded = true;
-            applyExchangeRate(sell, "Cotización oficial en vivo (Bluelytics · venta del día).");
+        const res2 = await fetch("https://api.bluelytics.com.ar/v2/latest", { cache: "no-store" });
+        if (res2.ok) {
+          const data2 = await res2.json();
+          const venta2 = Number(data2?.oficial?.value_sell);
+          if (venta2 > 0) {
+            exchangeRate = venta2;
+            rateSourceLabel = "Dólar Oficial hoy";
+            updateRateLabel();
+            renderGifts();
             return;
           }
         }
       } catch (_) {}
 
-      if (!liveRateLoaded) {
-        applyExchangeRate(exchangeRate, "Usando cotización de respaldo (sin conexión con API pública).");
-      }
+      updateRateLabel();
     }
-
-    window.closeNoticeModal = function() {
-      document.getElementById("notice-modal").classList.remove("open");
-    };
 
     function driveUrl(id, fallback) {
       return id ? `https://drive.google.com/thumbnail?id=${id}&sz=w1000` : fallback;
@@ -1164,11 +1133,11 @@
 
     window.openGiftModal = function(giftId) {
       activeGift = GIFTS.find(x => x.id === giftId) || null;
-      document.getElementById("modal-gift-title").textContent = activeGift ? activeGift.title : "Regalo";
       const arsTotal = activeGift ? Math.round(activeGift.priceUsd * exchangeRate) : 0;
+      document.getElementById("modal-gift-title").textContent = activeGift ? activeGift.title : "Aporte Libre";
       document.getElementById("modal-gift-price").textContent = activeGift
-        ? `${fmtPrice(activeGift.priceUsd)} · USD $${activeGift.priceUsd.toLocaleString("es-AR")} / ARS $${arsTotal.toLocaleString("es-AR")}`
-        : "";
+        ? `USD $${activeGift.priceUsd.toLocaleString("es-AR")} · ARS $${arsTotal.toLocaleString("es-AR")} (${rateSourceLabel.toLowerCase()})`
+        : "Monto libre en ARS o USD";
       document.getElementById("gift-modal").classList.add("open");
     };
 
@@ -1177,20 +1146,20 @@
     };
 
     window.copyValue = function(val, btn) {
-      const temp = document.createElement("textarea");
-      temp.value = val;
-      document.body.appendChild(temp);
-      temp.select();
-      document.execCommand("copy");
-      document.body.removeChild(temp);
+      navigator.clipboard.writeText(val);
       const prev = btn.textContent;
       btn.textContent = "Listo";
       setTimeout(() => { btn.textContent = prev; }, 1400);
     };
 
     onSnapshot(doc(db, "settings", "config"), (snap) => {
-      if (!liveRateLoaded && snap.exists() && snap.data().exchangeRate) {
-        applyExchangeRate(Number(snap.data().exchangeRate), "Cotización de respaldo guardada en Firebase.");
+      if (snap.exists() && snap.data().exchangeRate) {
+        document.getElementById("admin-rate-input").value = Number(snap.data().exchangeRate);
+        if (rateSourceLabel === "Cotización de respaldo") {
+          exchangeRate = Number(snap.data().exchangeRate);
+          updateRateLabel();
+          renderGifts();
+        }
       }
     });
 
@@ -1202,7 +1171,7 @@
         if (data.giftId) reservedMap.set(data.giftId, data);
         html += `
           <div class="admin-item">
-            <strong>${data.giftTitle || "Regalo"}</strong> ${data.amountUsd ? `(USD $${data.amountUsd})` : ""}<br/>
+            <strong>${data.giftTitle || "Aporte Libre"}</strong> ${data.amountUsd ? `(USD $${data.amountUsd})` : ""}<br/>
             <span>De: ${data.senderName}</span>
             ${data.message ? `<div style="font-style:italic; color:var(--ink-soft); margin-top:0.2rem;">"${data.message}"</div>` : ""}
           </div>
@@ -1219,11 +1188,8 @@
         const data = d.data();
         html += `
           <div class="admin-item">
-            <div style="display:flex; justify-content:space-between; gap:0.5rem;">
-              <strong>${data.name}</strong>
-              <span style="color:var(--accent-dark); font-weight:600;">${data.attending || "Confirmado"}</span>
-            </div>
-            ${data.diet ? `<div style="margin-top:0.2rem;">Restricciones: ${data.diet}</div>` : `<div style="margin-top:0.2rem; color:var(--ink-soft);">Sin restricciones</div>`}
+            <strong>${data.name}</strong>
+            ${data.diet ? `<div style="margin-top:0.2rem;">Restricciones alimentarias: ${data.diet}</div>` : `<div style="margin-top:0.2rem; color:var(--ink-soft);">Sin restricciones alimentarias</div>`}
           </div>
         `;
       });
@@ -1239,7 +1205,7 @@
       try {
         await addDoc(collection(db, "gift_reservations"), {
           giftId: activeGift ? activeGift.id : null,
-          giftTitle: activeGift ? activeGift.title : "Regalo",
+          giftTitle: activeGift ? activeGift.title : "Aporte Libre",
           amountUsd: activeGift ? activeGift.priceUsd : null,
           senderName: document.getElementById("gift-sender-name").value.trim(),
           message: document.getElementById("gift-sender-msg").value.trim(),
@@ -1247,10 +1213,10 @@
         });
         e.target.reset();
         closeGiftModal();
-        showNotice("¡Muchas gracias!", "Tu regalo quedó reservado.");
+        alert("¡Gracias! Tu regalo quedó reservado.");
       } catch (err) {
         console.error(err);
-        showNotice("Error", "No se pudo guardar la reserva. Verificá las reglas de Firestore.");
+        alert("No se pudo guardar la reserva. Verificá las reglas de Firestore.");
       } finally {
         btn.disabled = false;
         btn.textContent = "Confirmar Reserva";
@@ -1266,8 +1232,6 @@
       try {
         await addDoc(collection(db, "rsvps"), {
           name: document.getElementById("rsvp-name").value.trim(),
-          attending: "Sí, asisto",
-          guests: 1,
           diet: document.getElementById("rsvp-diet").value.trim(),
           createdAt: serverTimestamp()
         });
@@ -1283,25 +1247,12 @@
     });
 
     window.openAdminModal = function() {
-      document.getElementById("notice-title").textContent = "Acceso Administración";
-      document.getElementById("notice-text").textContent = "Ingresá la clave para ver RSVPs y regalos:";
-      const passWrap = document.getElementById("admin-pass-wrap");
-      const passInput = document.getElementById("admin-pass-input");
-      passWrap.style.display = "block";
-      passInput.value = "";
-      document.getElementById("notice-cancel-btn").style.display = "inline-flex";
-      const okBtn = document.getElementById("notice-ok-btn");
-      okBtn.textContent = "Entrar";
-      okBtn.onclick = () => {
-        if (passInput.value === "abijoaco2027") {
-          closeNoticeModal();
-          document.getElementById("admin-modal").classList.add("open");
-        } else {
-          showNotice("Acceso denegado", "La clave ingresada es incorrecta.");
-        }
-      };
-      document.getElementById("notice-modal").classList.add("open");
-      setTimeout(() => passInput.focus(), 50);
+      const pass = prompt("Clave de administración:");
+      if (pass === "abijoaco2027") {
+        document.getElementById("admin-modal").classList.add("open");
+      } else if (pass !== null) {
+        alert("Clave incorrecta.");
+      }
     };
 
     window.closeAdminModal = function() {
@@ -1311,10 +1262,8 @@
     window.saveExchangeRate = async function() {
       const rate = Number(document.getElementById("admin-rate-input").value);
       if (rate > 0) {
-        liveRateLoaded = true;
         await setDoc(doc(db, "settings", "config"), { exchangeRate: rate }, { merge: true });
-        applyExchangeRate(rate, "Cotización manual guardada en Firebase.");
-        showNotice("Actualizado", "La cotización USD → ARS fue guardada.");
+        alert("Cotización de respaldo actualizada.");
       }
     };
 
